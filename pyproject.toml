@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-klein9b-multi-angle"
+version = "0.1.0"
+description = "ComfyUI node to pick a camera angle and emit a 'Change camera angle to ...' prompt string."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+classifiers = ["License :: OSI Approved :: MIT License"]
+
+[project.urls]
+Repository = "https://github.com/"
+
+[tool.comfy]
+PublisherId = ""
+DisplayName = "Multi-Angle Camera Selector"
+Icon = ""
