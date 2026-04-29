@@ -83,6 +83,63 @@ CAMERA_TYPES = (
     "night vision camera",
 )
 
+BACKGROUNDS = (
+    # residential interiors
+    "living room",
+    "messy living room",
+    "bedroom",
+    "messy bedroom",
+    "modern kitchen",
+    "rustic kitchen",
+    "bathroom",
+    "home office",
+    "attic",
+    "basement",
+    "garage",
+    "dining room",
+    "nursery",
+    "walk-in closet",
+    "cozy reading nook",
+    # public / commercial interiors
+    "coffee shop",
+    "fine dining restaurant",
+    "dive bar",
+    "nightclub",
+    "public library",
+    "bookstore",
+    "art gallery",
+    "museum hall",
+    "hotel lobby",
+    "open-plan office",
+    "classroom",
+    "gym",
+    "hospital room",
+    "subway station platform",
+    "airport terminal",
+    # outdoor urban
+    "busy city street at night",
+    "narrow alleyway",
+    "rooftop at sunset",
+    "multi-level parking garage",
+    "suburban street",
+    "neon-lit Tokyo street",
+    # outdoor nature
+    "dense forest",
+    "tropical beach",
+    "desert dunes",
+    "snowy mountain peak",
+    "flower meadow",
+    "lakeside dock",
+    "waterfall clearing",
+    "jungle",
+    "autumn park",
+    # studio
+    "white seamless backdrop",
+    "black studio backdrop",
+    "gray studio backdrop",
+    "green screen",
+)
+
 _SEED = ("INT", {"default": 0, "min": 0, "max": 0xFFFFFFFFFFFFFFFF})
 _PREVIOUS = ("STRING", {"default": "", "forceInput": True})
 
@@ -219,3 +276,32 @@ class CameraTypeSelector:
         rng = random.Random(seed)
         camera_type = _resolve(rng, camera_type, CAMERA_TYPES)
         return (_build_prompt(prefix, camera_type, previous_prompt, separator),)
+
+
+class BackgroundChangerSelector:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "background": (("random", *BACKGROUNDS), {"default": "living room"}),
+                "custom_background": ("STRING", {"default": "", "multiline": True}),
+                "prefix": ("STRING", {"default": "Change background to ", "multiline": False}),
+                "separator": ("STRING", {"default": ", ", "multiline": False}),
+                "seed": _SEED,
+            },
+            "optional": {"previous_prompt": _PREVIOUS},
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("prompt",)
+    FUNCTION = "build"
+    CATEGORY = "prompt/scene"
+
+    def build(self, background, custom_background, prefix, separator, seed, previous_prompt=""):
+        custom = custom_background.strip()
+        if custom:
+            body = custom
+        else:
+            rng = random.Random(seed)
+            body = _resolve(rng, background, BACKGROUNDS)
+        return (_build_prompt(prefix, body, previous_prompt, separator),)
