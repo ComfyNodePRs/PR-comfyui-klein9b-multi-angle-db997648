@@ -24,6 +24,20 @@ POSES = (
     "looking over shoulder", "T-pose", "contrapposto",
 )
 
+LIGHTING = (
+    "soft natural light", "harsh sunlight", "golden hour", "blue hour", "overcast daylight",
+    "studio lighting", "rim lighting", "backlight", "side lighting", "top-down lighting",
+    "low-key lighting", "high-key lighting", "neon lighting", "candlelight", "moonlight",
+    "dramatic chiaroscuro",
+)
+
+CAMERA_TYPES = (
+    "DSLR", "mirrorless camera", "smartphone camera", "film camera", "vintage 35mm film",
+    "Polaroid instant camera", "GoPro action camera", "drone camera", "security camera",
+    "webcam", "cinema camera", "medium format camera", "large format camera",
+    "disposable camera", "IMAX camera", "anamorphic lens",
+)
+
 _SEED = ("INT", {"default": 0, "min": 0, "max": 0xFFFFFFFFFFFFFFFF})
 _PREVIOUS = ("STRING", {"default": "", "forceInput": True})
 
@@ -112,3 +126,51 @@ class PoseSelector:
         rng = random.Random(seed)
         pose = _resolve(rng, pose, POSES)
         return (_build_prompt(prefix, pose, previous_prompt, separator),)
+
+
+class LightingSelector:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "lighting": (("random", *LIGHTING), {"default": "soft natural light"}),
+                "prefix": ("STRING", {"default": "Change lighting to ", "multiline": False}),
+                "separator": ("STRING", {"default": ", ", "multiline": False}),
+                "seed": _SEED,
+            },
+            "optional": {"previous_prompt": _PREVIOUS},
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("prompt",)
+    FUNCTION = "build"
+    CATEGORY = "prompt/scene"
+
+    def build(self, lighting, prefix, separator, seed, previous_prompt=""):
+        rng = random.Random(seed)
+        lighting = _resolve(rng, lighting, LIGHTING)
+        return (_build_prompt(prefix, lighting, previous_prompt, separator),)
+
+
+class CameraTypeSelector:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "camera_type": (("random", *CAMERA_TYPES), {"default": "DSLR"}),
+                "prefix": ("STRING", {"default": "Change camera type to ", "multiline": False}),
+                "separator": ("STRING", {"default": ", ", "multiline": False}),
+                "seed": _SEED,
+            },
+            "optional": {"previous_prompt": _PREVIOUS},
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("prompt",)
+    FUNCTION = "build"
+    CATEGORY = "prompt/camera"
+
+    def build(self, camera_type, prefix, separator, seed, previous_prompt=""):
+        rng = random.Random(seed)
+        camera_type = _resolve(rng, camera_type, CAMERA_TYPES)
+        return (_build_prompt(prefix, camera_type, previous_prompt, separator),)
