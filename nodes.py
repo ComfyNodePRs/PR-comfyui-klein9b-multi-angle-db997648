@@ -140,6 +140,77 @@ BACKGROUNDS = (
     "green screen",
 )
 
+CLOTHES = (
+    # formal / business
+    "business suit",
+    "three-piece suit",
+    "tuxedo",
+    "cocktail dress",
+    "evening gown",
+    "ball gown",
+    # casual everyday
+    "white t-shirt and jeans",
+    "hoodie and joggers",
+    "summer dress",
+    "sundress",
+    "cargo shorts and tank top",
+    # outerwear-led looks
+    "leather biker jacket outfit",
+    "noir trenchcoat look",
+    "denim jacket and jeans",
+    "peacoat ensemble",
+    # workwear / uniforms
+    "chef whites",
+    "doctor's scrubs",
+    "lab coat",
+    "hospital gown",
+    "military fatigues",
+    "police uniform",
+    "firefighter turnout gear",
+    "construction hi-vis",
+    # athletic / outdoor
+    "athletic tracksuit",
+    "yoga outfit",
+    "ski jumpsuit",
+    "hiking gear",
+    "swimwear",
+    "wetsuit",
+    # traditional / cultural
+    "kimono",
+    "hanbok",
+    "sari",
+    "cheongsam",
+    "dashiki",
+    "lederhosen",
+    "Scottish kilt outfit",
+    # historical eras
+    "medieval peasant garb",
+    "Victorian gown",
+    "1920s flapper dress",
+    "1950s rockabilly",
+    "1970s disco outfit",
+    "1980s power suit",
+    "1990s grunge",
+    # subculture / genre
+    "cyberpunk streetwear",
+    "gothic lolita",
+    "punk rock",
+    "steampunk attire",
+    "hip-hop streetwear",
+    "preppy",
+    # fantasy / costume
+    "wizard robes",
+    "knight's armor",
+    "superhero costume",
+    "vampire attire",
+    "pirate outfit",
+    "space suit",
+    # loungewear / sleepwear
+    "pajamas",
+    "silk robe",
+    "bathrobe",
+)
+
 _SEED = ("INT", {"default": 0, "min": 0, "max": 0xFFFFFFFFFFFFFFFF})
 _PREVIOUS = ("STRING", {"default": "", "forceInput": True})
 
@@ -304,4 +375,33 @@ class BackgroundChangerSelector:
         else:
             rng = random.Random(seed)
             body = _resolve(rng, background, BACKGROUNDS)
+        return (_build_prompt(prefix, body, previous_prompt, separator),)
+
+
+class ClothesChangerSelector:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "clothes": (("random", *CLOTHES), {"default": "business suit"}),
+                "custom_clothes": ("STRING", {"default": "", "multiline": True}),
+                "prefix": ("STRING", {"default": "Change clothes to ", "multiline": False}),
+                "separator": ("STRING", {"default": ", ", "multiline": False}),
+                "seed": _SEED,
+            },
+            "optional": {"previous_prompt": _PREVIOUS},
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("prompt",)
+    FUNCTION = "build"
+    CATEGORY = "prompt/character"
+
+    def build(self, clothes, custom_clothes, prefix, separator, seed, previous_prompt=""):
+        custom = custom_clothes.strip()
+        if custom:
+            body = custom
+        else:
+            rng = random.Random(seed)
+            body = _resolve(rng, clothes, CLOTHES)
         return (_build_prompt(prefix, body, previous_prompt, separator),)
