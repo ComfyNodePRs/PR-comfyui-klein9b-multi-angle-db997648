@@ -32,10 +32,55 @@ LIGHTING = (
 )
 
 CAMERA_TYPES = (
-    "DSLR", "mirrorless camera", "smartphone camera", "film camera", "vintage 35mm film",
-    "Polaroid instant camera", "GoPro action camera", "drone camera", "security camera",
-    "webcam", "cinema camera", "medium format camera", "large format camera",
-    "disposable camera", "IMAX camera", "anamorphic lens",
+    # vintage film & early imaging
+    "Kodak Brownie box camera",
+    "pinhole camera",
+    "Bolex 16mm film camera",
+    "Super 8 film camera",
+    "VHS camcorder",
+    "Sony Mavica floppy disk camera",
+    "Sony Handycam camcorder",
+    # instant
+    "Polaroid SX-70 instant camera",
+    "Polaroid 600 instant camera",
+    "disposable film camera",
+    # classic 35mm SLRs
+    "Canon AE-1 35mm SLR",
+    "Nikon F3 35mm SLR",
+    "Pentax K1000 35mm SLR",
+    "Olympus OM-1 35mm SLR",
+    # rangefinder & toy
+    "Leica M6 rangefinder",
+    "Lomography LC-A",
+    "Holga toy medium format camera",
+    # medium / large format film
+    "Hasselblad 500C/M medium format",
+    "large format view camera",
+    # modern digital stills
+    "Canon EOS 5D Mark IV DSLR",
+    "Nikon D850 DSLR",
+    "Sony Alpha A7 III mirrorless",
+    "Fujifilm X100V mirrorless",
+    "Leica Q2",
+    "Hasselblad X1D medium format digital",
+    # mobile
+    "iPhone 15 Pro smartphone",
+    "Samsung Galaxy smartphone camera",
+    # action / aerial
+    "GoPro Hero action camera",
+    "DJI Mavic drone camera",
+    # cinema
+    "Arri Alexa cinema camera",
+    "RED Komodo cinema camera",
+    "Panavision Panaflex 35mm cinema camera",
+    "IMAX 70mm camera",
+    "anamorphic lens",
+    # specialty / surveillance
+    "security CCTV camera",
+    "webcam",
+    "dashcam",
+    "thermal imaging camera",
+    "night vision camera",
 )
 
 _SEED = ("INT", {"default": 0, "min": 0, "max": 0xFFFFFFFFFFFFFFFF})
@@ -157,7 +202,7 @@ class CameraTypeSelector:
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "camera_type": (("random", *CAMERA_TYPES), {"default": "DSLR"}),
+                "camera_type": (("random", *CAMERA_TYPES), {"default": "Canon EOS 5D Mark IV DSLR"}),
                 "prefix": ("STRING", {"default": "Change camera type to ", "multiline": False}),
                 "separator": ("STRING", {"default": ", ", "multiline": False}),
                 "seed": _SEED,
